@@ -1,40 +1,37 @@
 # LegendsSMP
 
-LegendsSMP is an open-source Minecraft Paper plugin that adds advanced RPG gameplay to Minecraft servers.
+LegendsSMP is an open-source Minecraft Paper plugin that adds advanced RPG mechanics, combat systems, bosses, abilities, and progression to Minecraft servers.
 
 ## Features
 
-- Advanced combat system
+- Advanced combat
+- Boss system
 - RPG progression
-- Bosses and custom AI
-- Abilities and techniques
-- GUI and HUD
+- Techniques and abilities
+- GUI & HUD
 - Configurable gameplay
-- Paper API support
 
 ## Requirements
 
 - Java 21
 - Paper 1.21+
 
-## Building
-
-```bash
-mvn clean package
-```
-
 ## Roadmap
 
-- [x] Repository created
-- [ ] Core framework
-- [ ] Combat system
-- [ ] Ability engine
+- [x] Create repository
+- [ ] Core plugin
+- [ ] Configuration system
+- [ ] Combat engine
 - [ ] Boss AI
-- [ ] Database support
-- [ ] Version 1.0 Release
+- [ ] Version 1.0
 
 ## Contributing
 
+Contributions are welcome.
+
+## License
+
+MIT
 Pull requests are welcome.
 
 ## License
