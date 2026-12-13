@@ -47,7 +47,10 @@ public final class MenuListener implements Listener {
 
     public static void closeAll() {
         Bukkit.getOnlinePlayers().stream()
-                .filter(player -> player.getOpenInventory().getTopInventory().getHolder() instanceof Menu)
+                .filter(player -> {
+                    var top = player.getOpenInventory().getTopInventory();
+                    return top != null && top.getHolder() instanceof Menu;
+                })
                 .forEach(player -> player.closeInventory());
     }
 }

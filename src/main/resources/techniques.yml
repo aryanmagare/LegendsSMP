@@ -1,0 +1,38 @@
+# Numbers for all 30 techniques. Damage is in hearts, before armor. Cooldowns and durations are in seconds.
+# The set of techniques is fixed by the plugin; this file tunes them.
+
+# --- Storm ---
+storm-dash: {essence: storm, name: Storm Dash, icon: FEATHER, description: "Charge, then dash through enemies.", energy: 25, cooldown: 8, level: 1, movement: true, hearts: 3, distance: 8, speed: 1.2, charge-ticks: 8, knockback: 0.9}
+arc-bolt: {essence: storm, name: Arc Bolt, icon: BLAZE_ROD, description: "A ray of lightning that Charges its target.", energy: 15, cooldown: 3, level: 3, hearts: 2, range: 12}
+volt-strike: {essence: storm, name: Volt Strike, icon: IRON_SWORD, description: "Your next melee hit is empowered and Charges.", energy: 15, cooldown: 8, level: 5, hearts: 2, duration: 6}
+tempest-leap: {essence: storm, name: Tempest Leap, icon: RABBIT_FOOT, description: "Leap up and forward without fall damage.", energy: 20, cooldown: 10, level: 8, movement: true, forward: 1.1, up: 1.0}
+chain-lightning: {essence: storm, name: Chain Lightning, icon: CHAIN, description: "Jumps between enemies. Stronger on Charged ones.", energy: 35, cooldown: 12, level: 11, hearts: 3, bonus: 1, range: 14, jump: 6}
+thunder-step: {essence: storm, name: Thunder Step, icon: ENDER_PEARL, description: "Teleport behind a Charged target.", energy: 25, cooldown: 10, level: 14, movement: true, range: 16}
+static-field: {essence: storm, name: Static Field, icon: COPPER_INGOT, description: "A ring that slows and Charges enemies.", energy: 35, cooldown: 20, level: 18, radius: 5, duration: 5}
+ball-lightning: {essence: storm, name: Ball Lightning, icon: SNOWBALL, description: "A slow orb that zaps everything it passes.", energy: 40, cooldown: 18, level: 22, hearts: 1, duration: 3, speed: 0.4}
+overcharge: {essence: storm, name: Overcharge, icon: GLOWSTONE_DUST, description: "Speed, and Arc Bolts cost half.", energy: 45, cooldown: 40, level: 26, duration: 8}
+judgement: {essence: storm, name: Judgement, icon: TRIDENT, description: "Lightning strikes every Charged enemy.", energy: 80, cooldown: 90, level: 30, hearts: 6, radius: 20}
+
+# --- Void ---
+void-step: {essence: void, name: Void Step, icon: ENDER_PEARL, description: "Blink where you look. Walls stop you.", energy: 20, cooldown: 6, level: 1, movement: true, range: 6}
+open-rift: {essence: void, name: Open Rift, icon: CRYING_OBSIDIAN, description: "Place a rift for other techniques.", energy: 15, cooldown: 4, level: 3, range: 20, duration: 15, max: 2}
+rift-recall: {essence: void, name: Rift Recall, icon: RECOVERY_COMPASS, description: "Teleport to the rift you look at.", energy: 20, cooldown: 8, level: 5, movement: true, range: 30}
+void-grasp: {essence: void, name: Void Grasp, icon: LEAD, description: "Pull a target to you.", energy: 25, cooldown: 10, level: 8, hearts: 2, range: 12}
+gravity-well: {essence: void, name: Gravity Well, icon: ENDER_EYE, description: "A rift drags enemies into it.", energy: 35, cooldown: 16, level: 11, radius: 5, duration: 3}
+swap: {essence: void, name: Swap, icon: REPEATER, description: "Trade places with a target.", energy: 30, cooldown: 18, level: 14, movement: true, range: 16}
+silence: {essence: void, name: Silence, icon: SCULK_SENSOR, description: "Stop a target using techniques.", energy: 35, cooldown: 25, level: 18, range: 10, duration: 3}
+phase-shift: {essence: void, name: Phase Shift, icon: PHANTOM_MEMBRANE, description: "Untouchable for a moment. No attacking.", energy: 30, cooldown: 22, level: 22, duration: 1.5}
+collapse: {essence: void, name: Collapse, icon: TNT, description: "Detonate your rifts.", energy: 45, cooldown: 20, level: 26, hearts: 4, radius: 4}
+event-horizon: {essence: void, name: Event Horizon, icon: END_CRYSTAL, description: "A dome that slows, pulls and pins enemies.", energy: 80, cooldown: 100, level: 30, radius: 8, duration: 6}
+
+# --- Dragon ---
+claw-rend: {essence: dragon, name: Claw Rend, icon: FLINT, description: "A wide swipe. Hold sneak to charge it.", energy: 20, cooldown: 4, level: 1, hearts: 3, bonus: 1, range: 4}
+dragon-breath: {essence: dragon, name: Dragon Breath, icon: DRAGON_BREATH, description: "A cone of flame.", energy: 30, cooldown: 10, level: 3, hearts: 1, range: 6, duration: 2}
+scale-guard: {essence: dragon, name: Scale Guard, icon: TURTLE_SCUTE, description: "Take far less damage, but move slower.", energy: 25, cooldown: 18, level: 5, duration: 4}
+tail-sweep: {essence: dragon, name: Tail Sweep, icon: BONE, description: "Knock back everything around you.", energy: 25, cooldown: 10, level: 8, hearts: 2, radius: 4, knockback: 1.6}
+wing-slam: {essence: dragon, name: Wing Slam, icon: ELYTRA, description: "Leap and crash down.", energy: 35, cooldown: 14, level: 11, movement: true, hearts: 4, radius: 4}
+predators-charge: {essence: dragon, name: "Predator's Charge", icon: GOAT_HORN, description: "Rush forward, carrying the first enemy.", energy: 35, cooldown: 16, level: 14, movement: true, hearts: 4, speed: 1.0, duration: 1}
+dread-roar: {essence: dragon, name: Dread Roar, icon: SCULK_SHRIEKER, description: "Weaken and slow nearby enemies.", energy: 30, cooldown: 25, level: 18, radius: 8, duration: 4}
+meteor-fang: {essence: dragon, name: Meteor Fang, icon: FIRE_CHARGE, description: "A heavy fireball that breaks no blocks.", energy: 45, cooldown: 18, level: 22, hearts: 5, radius: 3}
+ember-ring: {essence: dragon, name: Ember Ring, icon: BLAZE_POWDER, description: "An expanding ring of fire.", energy: 45, cooldown: 24, level: 26, hearts: 3, radius: 7}
+cataclysm: {essence: dragon, name: Cataclysm, icon: DRAGON_HEAD, description: "Rise, hang exposed, then crash down.", energy: 80, cooldown: 110, level: 30, movement: true, hearts: 8, radius: 7}

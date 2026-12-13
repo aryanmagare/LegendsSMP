@@ -11,6 +11,9 @@ commands:
     aliases: [lsmp]
   essence:
     description: View or choose your essence.
+  skills:
+    description: Your techniques and slots.
+    aliases: [techniques]
 
 permissions:
   legendssmp.use:
