@@ -17,6 +17,9 @@ jobs:
           cache: maven
       - name: Compile and test
         run: mvn -B -ntp clean package
+      - name: List skipped tests
+        if: always()
+        run: grep -h -B2 -A2 '<skipped' target/surefire-reports/*.xml || echo "No tests were skipped."
       - name: Keep the plugin jar
         uses: actions/upload-artifact@v7
         with:
