@@ -7,6 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.legendssmp.essence.Essence;
 import com.legendssmp.gui.Menu;
+import com.legendssmp.hud.SidebarStyle;
+import java.util.ArrayList;
+import java.util.List;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Score;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -23,11 +30,22 @@ class PluginLifecycleTest {
 
     private ServerMock server;
     private LegendsSMP plugin;
+    private final List<String> drawn = new ArrayList<>();
 
     @BeforeEach
     void startServer() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(LegendsSMP.class);
+        plugin.hud().sidebars().style(new SidebarStyle() {
+            @Override
+            public void prepare(Objective objective) {
+            }
+
+            @Override
+            public void text(Score score, Component line) {
+                drawn.add(PlainTextComponentSerializer.plainText().serialize(line));
+            }
+        });
     }
 
     @AfterEach
@@ -100,6 +118,18 @@ class PluginLifecycleTest {
 
         assertNotSame(server.getScoreboardManager().getMainScoreboard(), player.getScoreboard());
         assertNotSame(first, player.getScoreboard());
+    }
+
+    @Test
+    void sidebarFollowsXpChanges() throws InterruptedException {
+        PlayerMock player = join();
+        server.getScheduler().performTicks(20);
+        assertTrue(drawn.contains("XP: 0/100"));
+
+        plugin.profiles().get(player.getUniqueId()).orElseThrow().addXp(30);
+        server.getScheduler().performTicks(20);
+
+        assertTrue(drawn.contains("XP: 30/100"));
     }
 
     @Test

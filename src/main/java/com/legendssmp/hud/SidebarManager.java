@@ -1,6 +1,5 @@
 package com.legendssmp.hud;
 
-import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,6 +24,11 @@ public final class SidebarManager {
     }
 
     private final Map<UUID, Board> boards = new HashMap<>();
+    private SidebarStyle style = SidebarStyle.PAPER;
+
+    public void style(SidebarStyle replacement) {
+        style = replacement;
+    }
 
     public void show(Player player, List<Component> lines) {
         Board board = boards.get(player.getUniqueId());
@@ -40,7 +44,7 @@ public final class SidebarManager {
             if (isNew || !board.shown().get(i).equals(lines.get(i))) {
                 Score score = board.objective().getScore("line" + i);
                 score.setScore(lines.size() - i);
-                score.customName(lines.get(i));
+                style.text(score, lines.get(i));
                 if (isNew) {
                     board.shown().add(lines.get(i));
                 } else {
@@ -54,7 +58,7 @@ public final class SidebarManager {
         Scoreboard scoreboard = Bukkit.getScoreboardManager().getNewScoreboard();
         Objective objective = scoreboard.registerNewObjective("legends", Criteria.DUMMY, SidebarBuilder.TITLE);
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
-        objective.numberFormat(NumberFormat.blank());
+        style.prepare(objective);
         return new Board(player, scoreboard, objective, new ArrayList<>());
     }
 
