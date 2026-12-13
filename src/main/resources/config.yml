@@ -1,0 +1,8 @@
+# LegendsSMP settings.
+# A value of the wrong type is reported in the console and replaced by its default.
+
+# Do not change. Used to detect settings files written for another version.
+config-version: 1
+
+# Extra diagnostic logging (true or false).
+debug: false

@@ -1,0 +1,6 @@
+name: LegendsSMP
+version: '${project.version}'
+main: com.legendssmp.LegendsSMP
+api-version: '1.21.11'
+description: Ability-driven survival with the Storm, Void and Dragon essences.
+website: play.legendssmp.net
