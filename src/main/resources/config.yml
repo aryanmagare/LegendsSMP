@@ -1,8 +1,42 @@
-# LegendsSMP settings.
-# A value of the wrong type is reported in the console and replaced by its default.
+# LegendsSMP settings. Reload with /legendssmp reload.
+# A value of the wrong type or out of range is reported in the console and replaced by its default.
 
 # Do not change. Used to detect settings files written for another version.
 config-version: 1
 
-# Extra diagnostic logging (true or false).
+# Extra diagnostic logging.
 debug: false
+
+energy:
+  max: 100
+  per-second: 5
+
+saving:
+  autosave-seconds: 60
+
+hud:
+  sidebar: true
+  footer: play.legendssmp.net
+
+progression:
+  mob-kill:
+    xp: 10
+    coins: 2
+  player-kill:
+    xp: 100
+    # The same victim only gives XP again after this many minutes.
+    repeat-minutes: 10
+
+# Worlds where abilities and summons are switched off.
+disabled-worlds: []
+
+guild:
+  create-cost: 1000
+  max-members: 30
+  invite-seconds: 120
+
+bounty:
+  minimum: 100
+  expiry-hours: 72
+  # Refuse payouts when killer and target connect from the same address.
+  block-same-address: true

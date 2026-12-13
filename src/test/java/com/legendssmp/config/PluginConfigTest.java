@@ -25,16 +25,22 @@ class PluginConfigTest {
 
     @Test
     void usesDefaultsForMissingSettings() {
-        assertFalse(PluginConfig.load(source, warnings::add).debug());
+        PluginConfig config = PluginConfig.load(source, warnings::add);
+        assertFalse(config.debug());
+        assertEquals(100, config.maxEnergy());
         assertTrue(warnings.isEmpty());
     }
 
     @Test
-    void replacesWrongTypeWithDefaultAndWarns() {
+    void replacesBadValuesWithDefaultsAndWarns() {
         source.set("debug", "sometimes");
+        source.set("energy.max", -5);
 
-        assertFalse(PluginConfig.load(source, warnings::add).debug());
-        assertEquals(1, warnings.size());
+        PluginConfig config = PluginConfig.load(source, warnings::add);
+
+        assertFalse(config.debug());
+        assertEquals(100, config.maxEnergy());
+        assertEquals(2, warnings.size());
     }
 
     @Test

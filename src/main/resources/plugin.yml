@@ -4,3 +4,18 @@ main: com.legendssmp.LegendsSMP
 api-version: '1.21.11'
 description: Ability-driven survival with the Storm, Void and Dragon essences.
 website: play.legendssmp.net
+
+commands:
+  legendssmp:
+    description: Open the Legends SMP menu and admin tools.
+    aliases: [lsmp]
+  essence:
+    description: View or choose your essence.
+
+permissions:
+  legendssmp.use:
+    description: Use LegendsSMP features.
+    default: true
+  legendssmp.admin:
+    description: Administer LegendsSMP.
+    default: op

@@ -45,6 +45,13 @@
             <version>${mockbukkit.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Paper ships this driver at runtime; tests need their own copy. -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.47.1.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
