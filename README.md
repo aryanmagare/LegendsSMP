@@ -14,7 +14,11 @@ LegendsSMP is an open-source Minecraft Paper plugin that adds advanced RPG mecha
 ## Requirements
 
 - Java 21
-- Paper 1.21+
+- Paper 1.21.11
+
+## Building
+
+Run `mvn clean package` with Java 21 and Maven, then copy `target/legendssmp-1.0.0.jar` into your server's `plugins/` folder.
 
 ## Roadmap
 
